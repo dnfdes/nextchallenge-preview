@@ -57,14 +57,14 @@ const PORTFOLIO = {
         "LoL 멸망전", "YOUTH e-Sports Festival", "TFT ASIAN CUP", "SOOP VALORANT\nLEAGUES", "LCK FAN FESTA"
     ],
     "2023~2024": [
-        "PUBG LVUP SERIES: CUP", "배틀그라운드 모바일\nFAN FESTA", "THE ORIGINAL", "PUBG Mobile Pro Series",
+        "PUBG LVUP SERIES: CUP", "배틀그라운드 모바일 FAN FESTA\nTHE ORIGINAL", "PUBG Mobile Pro Series",
         "아프리카tv 카트라이더:\n드리프트 슈퍼매치", "AfreecaTV VALORANT LEAGUE", "WCG 2023 BUSAN",
-        "스타크래프트 멸망전\n대학대전", "PUBG NATIONS CUP", "AFREECATV TFT SERIES", "COOKIERUN BRAVERSE", "TRADING CARD GAME"
+        "스타크래프트 멸망전\n대학대전", "PUBG NATIONS CUP", "AFREECATV TFT SERIES", "COOKIERUN BRAVERSE\nTRADING CARD GAME"
     ],
     "2021~2022": [
         "VALORANT Masters\nReykjavik", "하나원큐 집롤대회", "대통령배 아마추어\ne-스포츠 대회 (KeG)", "PUBG Mobile Pro Series",
         "TFT LEGENDS CUP", "VALORANT Champions\nISTANBUL", "VALORANT Challengers\nKorea", "히어로즈 국가대표 선발전",
-        "BATTLEGROUNDS\nSMASH CUP", "TFT BJ 멸망전", "HOT6 스타크래프트", "우리들의 스타리그 WSL",
+        "BATTLEGROUNDS\nSMASH CUP", "TFT BJ 멸망전", "HOT6 스타크래프트\n우리들의 스타리그 WSL",
         "INCHeon E SPORTS\nCHALLENGE", "MINKYO's INVITATIONAL"
     ]
 };
