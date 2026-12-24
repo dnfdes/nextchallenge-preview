@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Challenge - Contact</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="page-contact">
+
+<header class="site-header">
+    <a class="logo" href="index.html" aria-label="홈으로"><img src="logo_symbol_black.png" alt="Next Challenge"></a>
+    <nav aria-label="주 메뉴">
+            <a class="nav-link" href="index.html">HOME</a>
+            <a class="nav-link" href="portfolio.html">PORTFOLIO</a>
+            <a class="nav-link" href="about.html">ABOUT</a>
+            <a class="nav-cta active" aria-current="page" href="contact.html">CONTACT ↗</a>
+    </nav>
+</header>
+
+<main>
+    <section class="ct-hero" aria-label="Contact">
+        <h1>Let's make your<br>next challenge.</h1>
+        <p>생각을 경험으로, 기획을 현실로.<br>준비 중인 프로젝트를 알려주시면 담당자가 직접 연락드립니다.</p>
+    </section>
+
+    <section class="ct-form-wrap" aria-label="프로젝트 문의">
+        <div class="sh"><h2>Project Inquiry.</h2><div class="line"></div></div>
+
+        <form class="ct-form" id="ct-form">
+            <div class="f">
+                <span class="q">어떤 프로젝트를 준비하고 계신가요?</span>
+                <div class="chips" role="group" aria-label="문의 유형">
+                    <button type="button" class="chip on" aria-pressed="true">ESPORTS &amp; GAME</button>
+                    <button type="button" class="chip" aria-pressed="false">EVENT &amp; POP-UP</button>
+                    <button type="button" class="chip" aria-pressed="false">기타 문의</button>
+                </div>
+                <input type="hidden" name="type" id="ct-type" value="ESPORTS &amp; GAME">
+            </div>
+
+            <div class="fields">
+                <label class="f"><span class="lbl">COMPANY · 회사명</span><input class="fld" type="text" name="company" placeholder="회사 / 브랜드명"></label>
+                <label class="f"><span class="lbl">NAME · 담당자</span><input class="fld" type="text" name="name" placeholder="성함 / 직함"></label>
+                <label class="f"><span class="lbl">EMAIL · 이메일</span><input class="fld" type="email" name="email" placeholder="name@company.com"></label>
+                <label class="f"><span class="lbl">PHONE · 연락처</span><input class="fld" type="tel" name="phone" placeholder="010-0000-0000"></label>
+                <label class="f"><span class="lbl">DATE · 행사 예정일</span><input class="fld" type="text" name="date" placeholder="예) 2027년 5월 중"></label>
+            </div>
+
+            <label class="f"><span class="lbl">MESSAGE · 프로젝트 내용</span><textarea class="fld" name="message" rows="4" placeholder="행사 목적, 규모, 참고 자료 등 자유롭게 적어주세요."></textarea></label>
+
+            <div class="ct-submit-row">
+                <span>보내주신 정보는 문의 답변 용도로만 사용됩니다.</span>
+                <button type="submit" class="send">문의 보내기 ↗</button>
+            </div>
+        </form>
+
+        <div class="ct-sent" id="ct-sent" role="status" hidden>
+            <img src="logo_symbol_black.png" alt="">
+            <p class="t">문의가 접수되었습니다.</p>
+            <p class="s"><span id="ct-sent-type"></span> 담당자가 확인 후 연락드릴게요.</p>
+            <button type="button" class="chip" id="ct-reset">다시 작성하기</button>
+        </div>
+    </section>
+
+    <section class="ct-band" aria-label="Experience, beyond events">
+        <p>Experience,<br>beyond events.</p>
+        <a class="arch-link" href="index.html">Back to home →<span class="bar" aria-hidden="true"></span><span class="arch" aria-hidden="true"></span></a>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <img src="logo_symbol_black.png" alt="Next Challenge">
+    <div class="info">
+        <b>NEXT CHALLENGE</b><br>
+        Brand Experience Agency<br>
+        Operations · Production · Direction · Strategy<br>
+        <span class="contact-line">Email : MJ@nextchallenge.kr &nbsp;┃&nbsp; Tel : 010-5565-6079</span>
+    </div>
+</footer>
+
+</body>
+</html>

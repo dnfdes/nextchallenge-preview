@@ -1,0 +1,151 @@
+// Next Challenge - 공용 스크립트
+// 모든 페이지가 이 파일 하나를 불러옵니다. 각 기능은 해당 요소가 있는 페이지에서만 동작합니다.
+
+document.addEventListener("DOMContentLoaded", () => {
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    initHeader();
+    initHome(reduceMotion);
+    initPortfolio();
+    initContact();
+});
+
+
+// 1. 상단바: 스크롤하면 .scrolled (About에서는 투명 → 흰 배경으로 바뀜)
+function initHeader() {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+    const check = () => header.classList.toggle("scrolled", window.scrollY > 40);
+    window.addEventListener("scroll", check, { passive: true });
+    check();
+}
+
+
+// 2. Home: 인트로 로고 화면 + 왼쪽 영상 영역 색 교차
+function initHome(reduceMotion) {
+    const intro = document.getElementById("intro");
+    if (intro) {
+        // 애니메이션이 끝나면 화면에서 제거 (CSS가 1.4초 후 0.5초 동안 사라지게 처리)
+        intro.addEventListener("animationend", (e) => {
+            if (e.animationName === "out") intro.remove();
+        });
+        if (reduceMotion) intro.remove();
+    }
+
+    const slide = document.getElementById("home-slide");
+    if (!slide || reduceMotion) return;
+
+    // 실제 영상이 들어오면 이 부분을 영상 재생으로 바꾸면 됩니다
+    let i = 0;
+    setInterval(() => {
+        i += 1;
+        slide.classList.toggle("alt", i % 2 === 1);
+        slide.classList.remove("swap");
+        void slide.offsetWidth; // 애니메이션 다시 시작
+        slide.classList.add("swap");
+    }, 2500);
+}
+
+
+// 3. Portfolio: 프로젝트 목록 + 연도 필터
+// 프로젝트를 추가/수정하려면 아래 목록만 고치면 됩니다
+const PORTFOLIO = {
+    "2026~2025": [
+        "VCT Pacific", "PUBG Global Series 1~", "TEAMFIGHT TACTICS: PRO CIRCUIT", "포켓몬스터 코리안리그",
+        "PUBG WEEKLY SERIES", "PUBG PLAYERS MASTERS INVITATIONAL", "VALORANT Kick-off 부산 팝업", "VCT Pacific",
+        "LoL 멸망전", "YOUTH e-Sports Festival", "TFT ASIAN CUP", "SOOP VALORANT LEAGUES", "LCK FAN FESTA"
+    ],
+    "2024~2023": [
+        "PUBG LVUP SERIES: CUP", "배틀그라운드 모바일 FAN FESTA", "THE ORIGINAL", "PUBG Mobile Pro Series",
+        "아프리카tv 카트라이더: 드리프트 슈퍼매치", "AfreecaTV VALORANT LEAGUE", "WCG 2023 BUSAN",
+        "스타크래프트 멸망전 대학대전", "PUBG NATIONS CUP", "AFREECATV TFT SERIES", "COOKIERUN BRAVERSE", "TRADING CARD GAME"
+    ],
+    "2022~2021": [
+        "VALORANT Masters Reykjavik", "하나원큐 집롤대회", "대통령배 아마추어 e-스포츠 대회 (KeG)", "PUBG Mobile Pro Series",
+        "TFT LEGENDS CUP", "VALORANT Champions ISTANBUL", "VALORANT Challengers Korea", "히어로즈 국가대표 선발전",
+        "BATTLEGROUNDS SMASH CUP", "TFT BJ 멸망전", "HOT6 스타크래프트", "우리들의 스타리그 WSL",
+        "INCHeon E SPORTS CHALLENGE", "MINKYO's INVITATIONAL"
+    ]
+};
+
+function initPortfolio() {
+    const grid = document.getElementById("pf-grid");
+    if (!grid) return;
+
+    const count = document.getElementById("pf-count");
+    const buttons = document.querySelectorAll(".pf-filters [data-year]");
+    const all = [];
+    Object.keys(PORTFOLIO).forEach((year) => {
+        PORTFOLIO[year].forEach((name) => all.push({ name, year }));
+    });
+
+    const render = (year) => {
+        const shown = year === "All" ? all : all.filter((p) => p.year === year);
+        const cols = [0, 1, 2, 3].map(() => {
+            const col = document.createElement("div");
+            col.className = "pf-col";
+            return col;
+        });
+
+        shown.forEach((p, i) => {
+            const card = document.createElement("a");
+            card.className = "card pf-card";
+            card.href = "#";
+            card.innerHTML = '<span class="ph">IMAGE</span><h2><b></b> · <span></span></h2>';
+            card.querySelector("b").textContent = p.name;
+            card.querySelector("h2 span").textContent = p.year;
+            cols[i % 4].appendChild(card);
+        });
+
+        grid.replaceChildren(...cols);
+        count.textContent = shown.length;
+        buttons.forEach((b) => {
+            const on = b.dataset.year === year;
+            b.classList.toggle("dark", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+    };
+
+    buttons.forEach((b) => b.addEventListener("click", () => render(b.dataset.year)));
+    render("All");
+}
+
+
+// 4. Contact: 문의 유형 선택 + 보내기
+// 지금은 화면에서 '접수 완료'만 보여줍니다. 실제 메일 발송은 폼 서비스 연결이 필요합니다.
+function initContact() {
+    const form = document.getElementById("ct-form");
+    if (!form) return;
+
+    const chips = form.querySelectorAll(".chip");
+    const typeInput = document.getElementById("ct-type");
+    const sent = document.getElementById("ct-sent");
+
+    chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+            chips.forEach((c) => {
+                c.classList.toggle("on", c === chip);
+                c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+            });
+            typeInput.value = chip.textContent;
+        });
+    });
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("ct-sent-type").textContent = typeInput.value;
+        form.hidden = true;
+        sent.hidden = false;
+    });
+
+    document.getElementById("ct-reset").addEventListener("click", () => {
+        form.reset();
+        typeInput.value = chips[0].textContent;
+        chips.forEach((c, i) => {
+            c.classList.toggle("on", i === 0);
+            c.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+        });
+        sent.hidden = true;
+        form.hidden = false;
+    });
+}

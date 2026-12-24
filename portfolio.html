@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Challenge - Portfolio</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="page-portfolio">
+
+<header class="site-header">
+    <a class="logo" href="index.html" aria-label="홈으로"><img src="logo_symbol_black.png" alt="Next Challenge"></a>
+    <nav aria-label="주 메뉴">
+            <a class="nav-link" href="index.html">HOME</a>
+            <a class="nav-link active" aria-current="page" href="portfolio.html">PORTFOLIO</a>
+            <a class="nav-link" href="about.html">ABOUT</a>
+            <a class="nav-cta" href="contact.html">CONTACT ↗</a>
+    </nav>
+</header>
+
+<main class="pf">
+    <div class="pf-head">
+        <h1>PORTFOLIO <span class="count">(<span id="pf-count">0</span>)</span></h1>
+        <div class="pf-filters" role="group" aria-label="연도 필터">
+            <button type="button" class="pill dark" data-year="All" aria-pressed="true">All</button>
+            <button type="button" class="pill" data-year="2026~2025" aria-pressed="false">2026~2025</button>
+            <button type="button" class="pill" data-year="2024~2023" aria-pressed="false">2024~2023</button>
+            <button type="button" class="pill" data-year="2022~2021" aria-pressed="false">2022~2021</button>
+        </div>
+    </div>
+    <!-- 카드는 script.js의 PORTFOLIO 목록으로 채워집니다 -->
+    <div class="pf-grid" id="pf-grid"></div>
+</main>
+
+<footer class="site-footer">
+    <img src="logo_symbol_black.png" alt="Next Challenge">
+    <div class="info">
+        <b>NEXT CHALLENGE</b><br>
+        Brand Experience Agency<br>
+        Operations · Production · Direction · Strategy<br>
+        <span class="contact-line">Email : MJ@nextchallenge.kr &nbsp;┃&nbsp; Tel : 010-5565-6079</span>
+    </div>
+</footer>
+
+</body>
+</html>
