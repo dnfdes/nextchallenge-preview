@@ -191,7 +191,7 @@ button, input, textarea { font-family: inherit; }
     align-items: center;
     justify-content: center;
     gap: 24px;
-    padding: 96px 48px 140px;
+    padding: 96px 48px 100px;
     text-align: center;
 }
 .home-intro .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; }
