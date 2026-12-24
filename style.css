@@ -212,7 +212,7 @@ button, input, textarea { font-family: inherit; }
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #000;
+    background: #A2AEBC;
     animation: out .5s ease 1.4s forwards;
 }
 .intro-overlay img { height: 120px; width: auto; animation: fade .6s ease both; }
