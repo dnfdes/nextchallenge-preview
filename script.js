@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initHome(reduceMotion);
     initPortfolio();
     initContact();
+    initMotion(reduceMotion);
 });
 
 
@@ -98,7 +99,9 @@ function initPortfolio() {
         });
 
         grid.replaceChildren(...cols);
-        count.textContent = shown.length;
+        // 예: All → (39), 연도 선택 → — 2026~2025 (13)
+        count.textContent = (year === "All" ? "" : "— " + year + " ") + "(" + shown.length + ")";
+        if (window.observeReveal) cols.forEach((col) => col.querySelectorAll(".pf-card").forEach((c, i) => window.observeReveal(c, i)));
         buttons.forEach((b) => {
             const on = b.dataset.year === year;
             b.classList.toggle("dark", on);
@@ -148,4 +151,67 @@ function initContact() {
         sent.hidden = true;
         form.hidden = false;
     });
+}
+
+
+// 5. 기본 모션: 첫 화면 등장, 스크롤 등장, 숫자 카운트업
+function initMotion(reduceMotion) {
+    if (reduceMotion) return;
+
+    // 첫 화면 텍스트 (Home은 인트로 로고가 사라진 뒤 시작)
+    const firstDelay = document.getElementById("intro") ? 1.6 : 0.1;
+    const loadTargets = document.querySelectorAll(
+        ".home-intro > *, .about-hero .tag, .about-hero h1, .about-hero .body, .ct-hero h1, .ct-hero p, .pf-head"
+    );
+    loadTargets.forEach((el, i) => {
+        el.style.setProperty("--d", (firstDelay + i * 0.12).toFixed(2) + "s");
+        el.classList.add("load-in");
+    });
+
+    // 스크롤 등장
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+            if (e.target.dataset.count) countUp(e.target);
+        });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+
+    window.observeReveal = (el, i = 0) => {
+        el.classList.add("reveal");
+        el.style.setProperty("--d", Math.min(i * 0.08, 0.4).toFixed(2) + "s");
+        io.observe(el);
+    };
+
+    document.querySelectorAll(".sh").forEach((el) => io.observe(el));
+    document.querySelectorAll(".side-note, .partners .card, .ct-form, .ct-band p, .ct-band .arch-link")
+        .forEach((el) => window.observeReveal(el));
+    document.querySelectorAll(".grid5, .grid3, .pf-col").forEach((grid) => {
+        [...grid.children].forEach((el, i) => window.observeReveal(el, i));
+    });
+
+    // Growth 숫자: 0부터 올라가기
+    document.querySelectorAll(".gr-card strong").forEach((el) => {
+        const m = el.textContent.match(/^(\d+)(.*)$/);
+        if (!m) return;
+        el.dataset.count = m[1];
+        el.dataset.suffix = m[2];
+        el.textContent = "0" + m[2];
+        io.observe(el);
+    });
+}
+
+function countUp(el) {
+    const end = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || "";
+    const start = performance.now();
+    const dur = 1400;
+    const step = (now) => {
+        const t = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(end * eased) + suffix;
+        if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
 }
