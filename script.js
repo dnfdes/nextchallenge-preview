@@ -184,6 +184,12 @@ function initMotion(reduceMotion) {
         io.observe(el);
     };
 
+    // 섹션 제목 선 끝 아치를 SVG로 바꿔 선에 이어서 그려지게 함
+    const archSvg = '<svg class="arch-svg" viewBox="0 0 20 30" aria-hidden="true"><path pathLength="1" d="M1 30 V10 A9 9 0 0 1 19 10 V30"/></svg>';
+    document.querySelectorAll(".sh .line, .arch-link").forEach((el) => {
+        el.insertAdjacentHTML("beforeend", archSvg);
+        el.classList.add("has-arch-svg");
+    });
     document.querySelectorAll(".sh").forEach((el) => io.observe(el));
     document.querySelectorAll(".side-note, .partners .card, .ct-form, .ct-band p, .ct-band .arch-link")
         .forEach((el) => window.observeReveal(el));
