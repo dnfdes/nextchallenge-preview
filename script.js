@@ -51,17 +51,17 @@ function initHome(reduceMotion) {
 // 3. Portfolio: 프로젝트 목록 + 연도 필터
 // 프로젝트를 추가/수정하려면 아래 목록만 고치면 됩니다
 const PORTFOLIO = {
-    "2026~2025": [
+    "2025~2026": [
         "VCT Pacific", "PUBG Global Series 1~", "TEAMFIGHT TACTICS:\nPRO CIRCUIT", "포켓몬스터 코리안리그",
         "PUBG WEEKLY SERIES", "PUBG PLAYERS MASTERS\nINVITATIONAL", "VALORANT Kick-off\n부산 팝업", "VCT Pacific",
         "LoL 멸망전", "YOUTH e-Sports Festival", "TFT ASIAN CUP", "SOOP VALORANT\nLEAGUES", "LCK FAN FESTA"
     ],
-    "2024~2023": [
+    "2023~2024": [
         "PUBG LVUP SERIES: CUP", "배틀그라운드 모바일\nFAN FESTA", "THE ORIGINAL", "PUBG Mobile Pro Series",
         "아프리카tv 카트라이더:\n드리프트 슈퍼매치", "AfreecaTV VALORANT LEAGUE", "WCG 2023 BUSAN",
         "스타크래프트 멸망전\n대학대전", "PUBG NATIONS CUP", "AFREECATV TFT SERIES", "COOKIERUN BRAVERSE", "TRADING CARD GAME"
     ],
-    "2022~2021": [
+    "2021~2022": [
         "VALORANT Masters\nReykjavik", "하나원큐 집롤대회", "대통령배 아마추어\ne-스포츠 대회 (KeG)", "PUBG Mobile Pro Series",
         "TFT LEGENDS CUP", "VALORANT Champions\nISTANBUL", "VALORANT Challengers\nKorea", "히어로즈 국가대표 선발전",
         "BATTLEGROUNDS\nSMASH CUP", "TFT BJ 멸망전", "HOT6 스타크래프트", "우리들의 스타리그 WSL",
@@ -99,7 +99,7 @@ function initPortfolio() {
         });
 
         grid.replaceChildren(...cols);
-        // 예: All → (39), 연도 선택 → — 2026~2025 (13)
+        // 예: All → (39), 연도 선택 → — 2025~2026 (13)
         count.textContent = (year === "All" ? "" : "— " + year + " ") + "(" + shown.length + ")";
         if (window.observeReveal) cols.forEach((col) => col.querySelectorAll(".pf-card").forEach((c, i) => window.observeReveal(c, i)));
         buttons.forEach((b) => {
