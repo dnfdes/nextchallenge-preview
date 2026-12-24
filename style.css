@@ -245,7 +245,7 @@ button, input, textarea { font-family: inherit; }
     font-weight: 400;
     line-height: 1.4;
 }
-.pf-card b { font-weight: 700; }
+.pf-card b { font-weight: 700; white-space: pre-line; }
 .page-portfolio .site-footer { margin-top: 96px; }
 
 /* ---------- About ---------- */

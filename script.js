@@ -51,20 +51,20 @@ function initHome(reduceMotion) {
 // 프로젝트를 추가/수정하려면 아래 목록만 고치면 됩니다
 const PORTFOLIO = {
     "2026~2025": [
-        "VCT Pacific", "PUBG Global Series 1~", "TEAMFIGHT TACTICS: PRO CIRCUIT", "포켓몬스터 코리안리그",
-        "PUBG WEEKLY SERIES", "PUBG PLAYERS MASTERS INVITATIONAL", "VALORANT Kick-off 부산 팝업", "VCT Pacific",
-        "LoL 멸망전", "YOUTH e-Sports Festival", "TFT ASIAN CUP", "SOOP VALORANT LEAGUES", "LCK FAN FESTA"
+        "VCT Pacific", "PUBG Global Series 1~", "TEAMFIGHT TACTICS:\nPRO CIRCUIT", "포켓몬스터 코리안리그",
+        "PUBG WEEKLY SERIES", "PUBG PLAYERS MASTERS\nINVITATIONAL", "VALORANT Kick-off\n부산 팝업", "VCT Pacific",
+        "LoL 멸망전", "YOUTH e-Sports Festival", "TFT ASIAN CUP", "SOOP VALORANT\nLEAGUES", "LCK FAN FESTA"
     ],
     "2024~2023": [
-        "PUBG LVUP SERIES: CUP", "배틀그라운드 모바일 FAN FESTA", "THE ORIGINAL", "PUBG Mobile Pro Series",
-        "아프리카tv 카트라이더: 드리프트 슈퍼매치", "AfreecaTV VALORANT LEAGUE", "WCG 2023 BUSAN",
-        "스타크래프트 멸망전 대학대전", "PUBG NATIONS CUP", "AFREECATV TFT SERIES", "COOKIERUN BRAVERSE", "TRADING CARD GAME"
+        "PUBG LVUP SERIES: CUP", "배틀그라운드 모바일\nFAN FESTA", "THE ORIGINAL", "PUBG Mobile Pro Series",
+        "아프리카tv 카트라이더:\n드리프트 슈퍼매치", "AfreecaTV VALORANT LEAGUE", "WCG 2023 BUSAN",
+        "스타크래프트 멸망전\n대학대전", "PUBG NATIONS CUP", "AFREECATV TFT SERIES", "COOKIERUN BRAVERSE", "TRADING CARD GAME"
     ],
     "2022~2021": [
-        "VALORANT Masters Reykjavik", "하나원큐 집롤대회", "대통령배 아마추어 e-스포츠 대회 (KeG)", "PUBG Mobile Pro Series",
-        "TFT LEGENDS CUP", "VALORANT Champions ISTANBUL", "VALORANT Challengers Korea", "히어로즈 국가대표 선발전",
-        "BATTLEGROUNDS SMASH CUP", "TFT BJ 멸망전", "HOT6 스타크래프트", "우리들의 스타리그 WSL",
-        "INCHeon E SPORTS CHALLENGE", "MINKYO's INVITATIONAL"
+        "VALORANT Masters\nReykjavik", "하나원큐 집롤대회", "대통령배 아마추어\ne-스포츠 대회 (KeG)", "PUBG Mobile Pro Series",
+        "TFT LEGENDS CUP", "VALORANT Champions\nISTANBUL", "VALORANT Challengers\nKorea", "히어로즈 국가대표 선발전",
+        "BATTLEGROUNDS\nSMASH CUP", "TFT BJ 멸망전", "HOT6 스타크래프트", "우리들의 스타리그 WSL",
+        "INCHeon E SPORTS\nCHALLENGE", "MINKYO's INVITATIONAL"
     ]
 };
 
@@ -91,7 +91,7 @@ function initPortfolio() {
             const card = document.createElement("a");
             card.className = "card pf-card";
             card.href = "#";
-            card.innerHTML = '<span class="ph">IMAGE</span><h2><b></b> · <span></span></h2>';
+            card.innerHTML = '<span class="ph">IMAGE</span><h2><b></b><br><span></span></h2>';
             card.querySelector("b").textContent = p.name;
             card.querySelector("h2 span").textContent = p.year;
             cols[i % 4].appendChild(card);
