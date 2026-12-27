@@ -26,9 +26,9 @@ function initHeader() {
 function initHome(reduceMotion) {
     const intro = document.getElementById("intro");
     if (intro) {
-        // 애니메이션이 끝나면 화면에서 제거 (CSS가 1.4초 후 0.5초 동안 사라지게 처리)
+        // 애니메이션이 끝나면 화면에서 제거 (로고가 나타난 뒤 1.6초에 화면이 위로 걷힘)
         intro.addEventListener("animationend", (e) => {
-            if (e.animationName === "out") intro.remove();
+            if (e.animationName === "introOut") intro.remove();
         });
         if (reduceMotion) intro.remove();
     }
@@ -48,7 +48,7 @@ function initHome(reduceMotion) {
 }
 
 
-// 3. Portfolio: 프로젝트 목록 + 연도 필터
+// 3. Portfolio: 프로젝트 목록 (연도 구분 없이 한 번에 표시)
 // 프로젝트를 추가/수정하려면 아래 목록만 고치면 됩니다
 const PORTFOLIO = {
     "2025~2026": [
@@ -69,48 +69,36 @@ const PORTFOLIO = {
     ]
 };
 
+// 기간이 묶음과 다른 프로젝트는 여기서 따로 지정
+const YEAR_OVERRIDE = {
+    "LCK FAN FESTA": "2024~2026"
+};
+
 function initPortfolio() {
     const grid = document.getElementById("pf-grid");
     if (!grid) return;
 
-    const count = document.getElementById("pf-count");
-    const buttons = document.querySelectorAll(".pf-filters [data-year]");
     const all = [];
     Object.keys(PORTFOLIO).forEach((year) => {
-        PORTFOLIO[year].forEach((name) => all.push({ name, year }));
+        PORTFOLIO[year].forEach((name) => all.push({ name, year: YEAR_OVERRIDE[name] || year }));
     });
 
-    const render = (year) => {
-        const shown = year === "All" ? all : all.filter((p) => p.year === year);
-        const cols = [0, 1, 2, 3].map(() => {
-            const col = document.createElement("div");
-            col.className = "pf-col";
-            return col;
-        });
-
-        shown.forEach((p, i) => {
-            const card = document.createElement("a");
-            card.className = "card pf-card";
-            card.href = "#";
-            card.innerHTML = '<span class="ph">IMAGE</span><h2><b></b><br><span></span></h2>';
-            card.querySelector("b").textContent = p.name;
-            card.querySelector("h2 span").textContent = p.year;
-            cols[i % 4].appendChild(card);
-        });
-
-        grid.replaceChildren(...cols);
-        // 예: All → (39), 연도 선택 → — 2025~2026 (13)
-        count.textContent = (year === "All" ? "" : "— " + year + " ") + "(" + shown.length + ")";
-        if (window.observeReveal) cols.forEach((col) => col.querySelectorAll(".pf-card").forEach((c, i) => window.observeReveal(c, i)));
-        buttons.forEach((b) => {
-            const on = b.dataset.year === year;
-            b.classList.toggle("dark", on);
-            b.setAttribute("aria-pressed", on ? "true" : "false");
-        });
-    };
-
-    buttons.forEach((b) => b.addEventListener("click", () => render(b.dataset.year)));
-    render("All");
+    const cols = [0, 1, 2, 3].map(() => {
+        const col = document.createElement("div");
+        col.className = "pf-col";
+        return col;
+    });
+    all.forEach((p, i) => {
+        const card = document.createElement("a");
+        card.className = "card pf-card";
+        card.href = "#";
+        card.innerHTML = '<span class="ph">IMAGE</span><h2><b></b><br><span></span></h2>';
+        card.querySelector("b").textContent = p.name;
+        card.querySelector("h2 span").textContent = p.year;
+        cols[i % 4].appendChild(card);
+    });
+    grid.replaceChildren(...cols);
+    document.getElementById("pf-count").textContent = "(" + all.length + ")";
 }
 
 
@@ -159,7 +147,7 @@ function initMotion(reduceMotion) {
     if (reduceMotion) return;
 
     // 첫 화면 텍스트 (Home은 인트로 로고가 사라진 뒤 시작)
-    const firstDelay = document.getElementById("intro") ? 1.6 : 0.1;
+    const firstDelay = document.getElementById("intro") ? 1.9 : 0.1;
     const loadTargets = document.querySelectorAll(
         ".home-intro > *, .about-hero .tag, .about-hero h1, .about-hero .body, .ct-hero h1, .ct-hero p, .pf-head"
     );
@@ -184,12 +172,6 @@ function initMotion(reduceMotion) {
         io.observe(el);
     };
 
-    // 섹션 제목 선 끝 아치를 SVG로 바꿔 선에 이어서 그려지게 함
-    const archSvg = '<svg class="arch-svg" viewBox="0 0 20 30" aria-hidden="true"><path pathLength="1" d="M1 30 V10 A9 9 0 0 1 19 10 V30"/></svg>';
-    document.querySelectorAll(".sh .line, .arch-link").forEach((el) => {
-        el.insertAdjacentHTML("beforeend", archSvg);
-        el.classList.add("has-arch-svg");
-    });
     document.querySelectorAll(".sh").forEach((el) => io.observe(el));
     document.querySelectorAll(".side-note, .partners .card, .ct-form, .ct-band p, .ct-band .arch-link")
         .forEach((el) => window.observeReveal(el));

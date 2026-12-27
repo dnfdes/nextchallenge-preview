@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Next Challenge - Portfolio</title>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-    <link rel="stylesheet" href="style.css?v=1224a">
-    <script src="script.js?v=1224a" defer></script>
+    <link rel="stylesheet" href="style.css?v=1227a">
+    <script src="script.js?v=1227a" defer></script>
 </head>
 <body class="page-portfolio">
 
@@ -23,24 +23,43 @@
 <main class="pf">
     <div class="pf-head">
         <h1>PORTFOLIO <span class="count" id="pf-count">(0)</span></h1>
-        <div class="pf-filters" role="group" aria-label="연도 필터">
-            <button type="button" class="pill dark" data-year="All" aria-pressed="true">All</button>
-            <button type="button" class="pill" data-year="2025~2026" aria-pressed="false">2025~2026</button>
-            <button type="button" class="pill" data-year="2023~2024" aria-pressed="false">2023~2024</button>
-            <button type="button" class="pill" data-year="2021~2022" aria-pressed="false">2021~2022</button>
-        </div>
     </div>
     <!-- 카드는 script.js의 PORTFOLIO 목록으로 채워집니다 -->
     <div class="pf-grid" id="pf-grid"></div>
 </main>
 
 <footer class="site-footer">
-    <img src="logo_symbol_black.png" alt="Next Challenge">
-    <div class="info">
-        <b>NEXT CHALLENGE</b><br>
-        Brand Experience Agency<br>
-        Operations · Production · Direction · Strategy<br>
-        <span class="contact-line">Email : MJ@nextchallenge.kr &nbsp;┃&nbsp; Tel : 010-5565-6079</span>
+    <div class="ft-grid">
+        <div class="ft-brand">
+            <img src="logo_symbol_black.png" alt="Next Challenge">
+            <p>Experience,<br>beyond events.</p>
+        </div>
+        <div class="ft-col">
+            <p class="ft-lbl">MENU</p>
+            <nav aria-label="하단 메뉴">
+                <a href="index.html">Home</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+        <div class="ft-col ft-svc">
+            <p class="ft-lbl">SERVICE</p>
+                <span>Esports &amp; Game</span>
+                <span>Event &amp; Pop-up</span>
+                <span>Design</span>
+                <span>SNS &amp; Contents</span>
+                <span>Brand Experience</span>
+        </div>
+        <div class="ft-col">
+            <p class="ft-lbl">CONTACT</p>
+            <a href="mailto:MJ@nextchallenge.kr">MJ@nextchallenge.kr</a>
+            <span>010-5565-6079</span>
+        </div>
+    </div>
+    <div class="ft-bottom">
+        <span>© 2026 NEXT CHALLENGE. All rights reserved.</span>
+        <span>Brand Experience Agency</span>
     </div>
 </footer>
 
