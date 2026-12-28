@@ -26,7 +26,11 @@ function initHeader() {
 function initHome(reduceMotion) {
     const intro = document.getElementById("intro");
     if (intro) {
-        // 애니메이션이 끝나면 화면에서 제거 (로고가 나타난 뒤 1.6초에 화면이 위로 걷힘)
+        // 주소 끝에 ?intro=b 를 붙이면 B안(선으로 그리기)으로 볼 수 있음
+        if (new URLSearchParams(location.search).get("intro") === "b") {
+            intro.classList.replace("intro-a", "intro-b");
+        }
+        // 애니메이션이 끝나면 화면에서 제거 (로고 모션이 끝난 뒤 2.1초에 화면이 위로 걷힘)
         intro.addEventListener("animationend", (e) => {
             if (e.animationName === "introOut") intro.remove();
         });
@@ -147,7 +151,7 @@ function initMotion(reduceMotion) {
     if (reduceMotion) return;
 
     // 첫 화면 텍스트 (Home은 인트로 로고가 사라진 뒤 시작)
-    const firstDelay = document.getElementById("intro") ? 1.9 : 0.1;
+    const firstDelay = document.getElementById("intro") ? 2.4 : 0.1;
     const loadTargets = document.querySelectorAll(
         ".home-intro > *, .about-hero .tag, .about-hero h1, .about-hero .body, .ct-hero h1, .ct-hero p, .pf-head"
     );
