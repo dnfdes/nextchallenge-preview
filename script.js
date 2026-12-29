@@ -58,7 +58,8 @@ const PORTFOLIO = {
     "2025~2026": [
         "VCT Pacific", "PUBG Global Series 1~", "TEAMFIGHT TACTICS:\nPRO CIRCUIT", "포켓몬스터 코리안리그",
         "PUBG WEEKLY SERIES", "PUBG PLAYERS MASTERS\nINVITATIONAL", "VALORANT Kick-off\n부산 팝업", "VCT Pacific",
-        "LoL 멸망전", "YOUTH e-Sports Festival", "TFT ASIAN CUP", "SOOP VALORANT\nLEAGUES", "LCK FAN FESTA"
+        "LoL 멸망전", "YOUTH e-Sports Festival", "TFT ASIAN CUP", "SOOP VALORANT\nLEAGUES", "LCK FAN FESTA",
+        "서든어택 챔피언십", "CORSAIR × GUMAYUSI\nFAN MEETING IN SEOUL", "CORSAIR × GUMAYUSI\nFAN MEETING IN HANGZHOU"
     ],
     "2023~2024": [
         "PUBG LVUP SERIES: CUP", "배틀그라운드 모바일 FAN FESTA\nTHE ORIGINAL", "PUBG Mobile Pro Series",
@@ -75,7 +76,10 @@ const PORTFOLIO = {
 
 // 기간이 묶음과 다른 프로젝트는 여기서 따로 지정
 const YEAR_OVERRIDE = {
-    "LCK FAN FESTA": "2024~2026"
+    "LCK FAN FESTA": "2024~2026",
+    "서든어택 챔피언십": "2024~2026",
+    "CORSAIR × GUMAYUSI\nFAN MEETING IN SEOUL": "2026",
+    "CORSAIR × GUMAYUSI\nFAN MEETING IN HANGZHOU": "2026"
 };
 
 function initPortfolio() {
