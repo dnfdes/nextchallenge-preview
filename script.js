@@ -312,7 +312,7 @@ function initMotion(reduceMotion) {
     // 첫 화면 텍스트 (Home은 인트로 로고가 사라진 뒤 시작)
     const firstDelay = document.getElementById("intro") ? 2.5 : 0.1;
     const loadTargets = document.querySelectorAll(
-        ".home-intro > *, .about-hero .tag, .about-hero h1, .hero-stats, .ct-hero h1, .ct-hero p, .pf-head"
+        ".home-intro > *, .about-hero .tag, .hero-stats, .ct-hero h1, .ct-hero p, .pf-head"
     );
     loadTargets.forEach((el, i) => {
         el.style.setProperty("--d", (firstDelay + i * 0.12).toFixed(2) + "s");
