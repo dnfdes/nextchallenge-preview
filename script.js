@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initHome(reduceMotion);
     initPortfolio();
     initContact();
+    initPartners(reduceMotion);
     initMotion(reduceMotion);
 });
 
@@ -53,24 +54,54 @@ function initHome(reduceMotion) {
 
 
 // 3. Portfolio: 프로젝트 목록 (연도 구분 없이 한 번에 표시)
-// 프로젝트를 추가/수정하려면 아래 목록만 고치면 됩니다
+// 프로젝트를 추가/수정하려면 아래 목록만 고치면 됩니다. [이름, 키비주얼 파일]
+// 키비주얼은 정사각형 이미지. 비워 두면("") 회색 IMAGE 칸으로 보임
+const KV_DIR = "";
 const PORTFOLIO = {
     "2025~2026": [
-        "VCT Pacific", "PUBG Global Series", "TEAMFIGHT TACTICS:\nPRO CIRCUIT", "포켓몬스터 코리안리그",
-        "PUBG WEEKLY SERIES", "PUBG PLAYERS MASTERS\nINVITATIONAL", "VALORANT Kick-off\n부산 팝업", "VCT Pacific",
-        "LoL 멸망전", "YOUTH e-Sports Festival", "TFT ASIAN CUP", "SOOP VALORANT\nLEAGUES", "LCK FAN FESTA",
-        "서든어택 챔피언십", "CORSAIR × GUMAYUSI\nFAN MEETING IN SEOUL", "CORSAIR × GUMAYUSI\nFAN MEETING IN HANGZHOU"
+        ["VCT Pacific", "kv_01.webp"],
+        ["PUBG Global Series", "kv_02.webp"],
+        ["TEAMFIGHT TACTICS:\nPRO CIRCUIT", "kv_03.webp"],
+        ["포켓몬스터 코리안리그", "kv_04.webp"],
+        ["PUBG WEEKLY SERIES", "kv_05.webp"],
+        ["PUBG PLAYERS MASTERS\nINVITATIONAL", "kv_06.webp"],
+        ["VALORANT Kick-off\n부산 팝업", "kv_07.webp"],
+        ["VCT Pacific", "kv_08.webp"],
+        ["LoL 멸망전", "kv_09.webp"],
+        ["YOUTH e-Sports Festival", "kv_10.webp"],
+        ["TFT ASIAN CUP", "kv_11.webp"],
+        ["SOOP VALORANT\nLEAGUES", "kv_12.webp"],
+        ["LCK FAN FESTA", "kv_13.webp"],
+        ["서든어택 챔피언십", ""],
+        ["CORSAIR × GUMAYUSI\nFAN MEETING IN SEOUL", ""],
+        ["CORSAIR × GUMAYUSI\nFAN MEETING IN HANGZHOU", ""]
     ],
     "2023~2024": [
-        "PUBG LVUP SERIES: CUP", "배틀그라운드 모바일 FAN FESTA\nTHE ORIGINAL", "PUBG Mobile Pro Series",
-        "아프리카tv 카트라이더:\n드리프트 슈퍼매치", "AfreecaTV VALORANT LEAGUE", "WCG 2023 BUSAN",
-        "스타크래프트 멸망전\n대학대전", "PUBG NATIONS CUP", "AFREECATV TFT SERIES", "COOKIERUN BRAVERSE\nTRADING CARD GAME"
+        ["PUBG LVUP SERIES: CUP", "kv_14.webp"],
+        ["배틀그라운드 모바일 FAN FESTA\nTHE ORIGINAL", "kv_15.webp"],
+        ["PUBG Mobile Pro Series", "kv_16.webp"],
+        ["아프리카tv 카트라이더:\n드리프트 슈퍼매치", "kv_17.webp"],
+        ["AfreecaTV VALORANT LEAGUE", "kv_18.webp"],
+        ["WCG 2023 BUSAN", "kv_19.webp"],
+        ["스타크래프트 멸망전\n대학대전", "kv_20.webp"],
+        ["PUBG NATIONS CUP", "kv_21.webp"],
+        ["AFREECATV TFT SERIES", "kv_22.webp"],
+        ["COOKIERUN BRAVERSE\nTRADING CARD GAME", "kv_23.webp"]
     ],
     "2021~2022": [
-        "VALORANT Masters\nReykjavik", "하나원큐 집롤대회", "대통령배 아마추어\ne-스포츠 대회 (KeG)", "PUBG Mobile Pro Series",
-        "TFT LEGENDS CUP", "VALORANT Champions\nISTANBUL", "VALORANT Challengers\nKorea", "히어로즈 국가대표 선발전",
-        "BATTLEGROUNDS\nSMASH CUP", "TFT BJ 멸망전", "HOT6 스타크래프트\n우리들의 스타리그 WSL",
-        "INCHeon E SPORTS\nCHALLENGE", "MINKYO's INVITATIONAL"
+        ["VALORANT Masters\nReykjavik", "kv_24.webp"],
+        ["하나원큐 집롤대회", "kv_25.webp"],
+        ["대통령배 아마추어\ne-스포츠 대회 (KeG)", "kv_26.webp"],
+        ["PUBG Mobile Pro Series", "kv_27.webp"],
+        ["TFT LEGENDS CUP", "kv_28.webp"],
+        ["VALORANT Champions\nISTANBUL", "kv_29.webp"],
+        ["VALORANT Challengers\nKorea", "kv_30.webp"],
+        ["히어로즈 국가대표 선발전", "kv_31.webp"],
+        ["BATTLEGROUNDS\nSMASH CUP", "kv_32.webp"],
+        ["TFT BJ 멸망전", "kv_33.webp"],
+        ["HOT6 스타크래프트\n우리들의 스타리그 WSL", "kv_34.webp"],
+        ["INCHeon E SPORTS\nCHALLENGE", "kv_35.webp"],
+        ["MINKYO's INVITATIONAL", "kv_36.webp"]
     ]
 };
 
@@ -88,7 +119,7 @@ function initPortfolio() {
 
     const all = [];
     Object.keys(PORTFOLIO).forEach((year) => {
-        PORTFOLIO[year].forEach((name) => all.push({ name, year: YEAR_OVERRIDE[name] || year }));
+        PORTFOLIO[year].forEach(([name, file]) => all.push({ name, file, year: YEAR_OVERRIDE[name] || year }));
     });
 
     const cols = [0, 1, 2, 3].map(() => {
@@ -98,11 +129,20 @@ function initPortfolio() {
     });
     all.forEach((p, i) => {
         const card = document.createElement("a");
-        card.className = "card pf-card";
+        card.className = "pf-card";
         card.href = "#";
-        card.innerHTML = '<span class="ph">IMAGE</span><h2><b></b><br><span></span></h2>';
+        card.innerHTML = '<div class="card kv"><span class="ph">IMAGE</span></div><h2><b></b><br><span></span></h2>';
         card.querySelector("b").textContent = p.name;
         card.querySelector("h2 span").textContent = p.year;
+        if (p.file) {
+            const img = document.createElement("img");
+            img.src = KV_DIR + p.file;
+            img.alt = "";
+            img.width = img.height = 880;
+            img.loading = i < 8 ? "eager" : "lazy";
+            img.decoding = "async";
+            card.querySelector(".kv").replaceChildren(img);
+        }
         cols[i % 4].appendChild(card);
     });
     grid.replaceChildren(...cols);
@@ -150,7 +190,75 @@ function initContact() {
 }
 
 
-// 5. 기본 모션: 첫 화면 등장, 스크롤 등장, 숫자 카운트업
+// 5. About: 파트너스 로고 (4줄이 옆으로 끊김 없이 흐름)
+// 로고를 추가/교체하려면 아래 목록만 고치면 됩니다. [파일, 이름, 가로, 세로]
+const PARTNER_DIR = "";
+const PARTNERS = [
+    [
+        ["partner_bigpicture.webp", "BIGPICTURE", 240, 38],
+        ["partner_nexon.webp", "NEXON", 223, 68],
+        ["partner_wdg.webp", "WDG", 241, 80],
+        ["partner_devsisters.webp", "DEVSISTERS", 241, 32],
+    ],
+    [
+        ["partner_parable.webp", "PARABLE Ent.", 241, 147],
+        ["partner_smilegate.webp", "Smilegate", 241, 47],
+        ["partner_soop.webp", "SOOP", 241, 71],
+        ["partner_riotgames.webp", "RIOT GAMES", 241, 69],
+    ],
+    [
+        ["partner_nicegametv.webp", "NICE GAME TV", 236, 38],
+        ["partner_tara.webp", "Tara", 195, 65],
+        ["partner_innocean.webp", "INNOCEAN", 241, 35],
+        ["partner_happeningon.webp", "HAPPENING ON", 226, 32],
+    ],
+    [
+        ["partner_onfriends.webp", "온프렌즈", 239, 92],
+        ["partner_sandbox.webp", "SANDBOX", 239, 139],
+        ["partner_gamecoach.webp", "GAME COACH", 242, 91],
+        ["partner_krafton.webp", "KRAFTON", 240, 40],
+    ],
+];
+
+function initPartners(reduceMotion) {
+    const box = document.getElementById("partners-rows");
+    if (!box) return;
+
+    const makeSet = (row, hidden) => {
+        const set = document.createElement("ul");
+        set.className = "pt-set";
+        if (hidden) set.setAttribute("aria-hidden", "true");
+        row.forEach(([file, name, w, h]) => {
+            const li = document.createElement("li");
+            const img = document.createElement("img");
+            img.src = PARTNER_DIR + file;
+            img.alt = hidden ? "" : name;
+            img.width = w;
+            img.height = h;
+            li.appendChild(img);
+            set.appendChild(li);
+        });
+        return set;
+    };
+
+    PARTNERS.forEach((row) => {
+        const line = document.createElement("div");
+        line.className = "pt-row";
+        const track = document.createElement("div");
+        track.className = "pt-track";
+        // 한 묶음 너비(로고 칸 260px)만큼 움직이고 처음으로 돌아가므로, 화면보다 넓게 반복해서 채움
+        const setWidth = row.length * 260;
+        const copies = reduceMotion ? 1 : Math.ceil(Math.max(window.screen.width, window.innerWidth, 1920) / setWidth) + 1;
+        for (let i = 0; i < copies; i++) track.appendChild(makeSet(row, i > 0));
+        track.style.setProperty("--w", setWidth + "px");
+        track.style.setProperty("--t", setWidth / 40 + "s"); // 1초에 40px
+        line.appendChild(track);
+        box.appendChild(line);
+    });
+}
+
+
+// 6. 기본 모션: 첫 화면 등장, 스크롤 등장, 숫자 카운트업
 function initMotion(reduceMotion) {
     if (reduceMotion) return;
 
@@ -181,7 +289,7 @@ function initMotion(reduceMotion) {
     };
 
     document.querySelectorAll(".sh").forEach((el) => io.observe(el));
-    document.querySelectorAll(".partners .card, .ct-form")
+    document.querySelectorAll(".pt-rows, .ct-form")
         .forEach((el) => window.observeReveal(el));
     document.querySelectorAll(".grid5, .pf-col").forEach((grid) => {
         [...grid.children].forEach((el, i) => window.observeReveal(el, i));

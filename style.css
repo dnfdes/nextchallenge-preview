@@ -4,7 +4,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
     margin: 0;
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
     color: #000;
     background: #fff;
     word-break: keep-all;
@@ -232,24 +232,12 @@ button, input, textarea { font-family: inherit; }
 .pf-col:nth-child(2) { padding-top: 96px; }
 .pf-col:nth-child(3) { padding-top: 40px; }
 .pf-col:nth-child(4) { padding-top: 140px; }
-.pf-card {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 10 / 11;
-    text-decoration: none;
-}
-.pf-card h2 {
-    position: absolute;
-    left: 22px;
-    right: 22px;
-    bottom: 20px;
-    margin: 0;
-    color: #000;
-    font-size: 17px;
-    font-weight: 400;
-    line-height: 1.4;
-}
+/* 키비주얼이 가려지지 않게 이름과 기간은 이미지 아래에 둠 */
+.kv { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; }
+.kv::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .07); pointer-events: none; }
+.kv img { width: 100%; height: 100%; object-fit: cover; }
+.pf-card { display: block; padding-bottom: 20px; text-decoration: none; }
+.pf-card h2 { margin: 16px 6px 0; color: #000; font-size: 17px; font-weight: 400; line-height: 1.4; }
 .pf-card b { font-weight: 700; white-space: pre-line; }
 .page-portfolio .site-footer { margin-top: 120px; }
 
@@ -312,30 +300,22 @@ button, input, textarea { font-family: inherit; }
 .do-card p { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.6; }
 .do-card h3 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
 
-.ft-card {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 9 / 16;
-    text-decoration: none;
-}
-.ft-card h3 {
-    position: absolute;
-    left: 20px;
-    right: 20px;
-    bottom: 20px;
-    margin: 0;
-    color: #000;
-    font-size: 17px;
-    font-weight: 400;
-    line-height: 1.4;
-}
+.ft-card { display: block; text-decoration: none; }
+.ft-card .kv { aspect-ratio: 9 / 16; }
+.ft-card h3 { margin: 16px 6px 0; color: #000; font-size: 17px; font-weight: 400; line-height: 1.4; }
 .ft-card b { font-weight: 700; }
 
 
-.partners { padding: 160px 36px 140px; }
-.partners .card { display: flex; align-items: center; justify-content: center; height: 520px; border-radius: 30px; }
-.partners .ph { font-size: 12px; }
+.partners { padding: 160px 0 140px; overflow: hidden; }
+.partners .sh { margin-left: 36px; margin-right: 36px; }
+.pt-rows { display: flex; flex-direction: column; gap: 24px; }
+.pt-track { display: flex; width: max-content; animation: ptMove var(--t, 26s) linear infinite; }
+.pt-row:nth-child(even) .pt-track { animation-direction: reverse; }
+.pt-row:hover .pt-track { animation-play-state: paused; }
+.pt-set { display: flex; margin: 0; padding: 0; list-style: none; }
+.pt-set li { display: flex; align-items: center; justify-content: center; width: 260px; height: 112px; }
+.pt-set img { width: auto; height: auto; max-width: 180px; max-height: 96px; }
+@keyframes ptMove { to { transform: translateX(calc(var(--w) * -1)); } }
 
 /* ---------- Contact ---------- */
 .ct-hero { padding: 120px 36px 180px; }
@@ -346,7 +326,7 @@ button, input, textarea { font-family: inherit; }
 .ct-form-wrap .sh { margin-bottom: 96px; }
 .ct-form { display: flex; flex-direction: column; gap: 64px; max-width: 920px; }
 .ct-form .q { font-size: 30px; font-weight: 600; }
-.chips { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 40px; }
+.chips { display: flex; flex-wrap: wrap; width: max-content; max-width: calc(100vw - 72px); gap: 12px; margin: 14px 0 40px; }
 .chip {
     min-height: 44px;
     padding: 14px 28px;
@@ -426,7 +406,7 @@ textarea.fld { resize: vertical; line-height: 1.6; }
 .pf-card, .ft-card, .do-card {
     transition: transform .35s ease, background-color .35s ease, opacity .8s cubic-bezier(.2, .7, .2, 1);
 }
-.pf-card:hover, .ft-card:hover { transform: translateY(-6px); background: #E8E8E8; }
+.pf-card:hover, .ft-card:hover { transform: translateY(-6px); }
 .do-card:hover { background: #E8E8E8; }
 .pf-card .ph, .ft-card .ph { transition: letter-spacing .35s ease; }
 .pf-card:hover .ph, .ft-card:hover .ph { letter-spacing: 0.16em; }
