@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Next Challenge - About</title>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-    <link rel="stylesheet" href="style.css?v=1230l">
-    <script src="script.js?v=1230l" defer></script>
+    <link rel="stylesheet" href="style.css?v=1230m">
+    <script src="script.js?v=1230m" defer></script>
 </head>
 <body class="page-about">
 
@@ -22,7 +22,10 @@
 
 <main>
     <section class="about-hero" aria-label="About us">
-        <div class="video"><span>INTRO VIDEO</span></div>
+        <div class="video" aria-hidden="true">
+            <img class="end" src="logo_motion_end.webp" alt="" width="1920" height="1080">
+            <video id="hero-video" src="logo_motion.mp4" width="1920" height="1080" autoplay muted playsinline preload="auto" tabindex="-1"></video>
+        </div>
         <div class="fade" aria-hidden="true"></div>
         <div class="copy">
             <div class="row">
