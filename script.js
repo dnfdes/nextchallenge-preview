@@ -97,7 +97,7 @@ const KV_TONE = {
     "pf_36.webp": ["32 36 30", true],
     "pf_hangzhou2.webp": ["246 232 203", false],
     "pf_seoul.webp": ["20 24 39", true],
-    "pf_suddenattack.webp": ["41 33 25", true],
+    "pf_suddenattack2.webp": ["96 14 32", true],
 };
 const PORTFOLIO = {
     "2025~2026": [
@@ -114,7 +114,7 @@ const PORTFOLIO = {
         ["TFT ASIAN CUP", "pf_11.webp"],
         ["SOOP VALORANT\nLEAGUES", "pf_12.webp"],
         ["LCK FAN FESTA", "pf_13.webp"],
-        ["서든어택 챔피언십", "pf_suddenattack.webp"],
+        ["서든어택 챔피언십", "pf_suddenattack2.webp"],
         ["CORSAIR × GUMAYUSI\nFAN MEETING IN SEOUL", "pf_seoul.webp"],
         ["CORSAIR × GUMAYUSI\nFAN MEETING IN HANGZHOU", "pf_hangzhou2.webp"]
     ],
