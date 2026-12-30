@@ -57,6 +57,48 @@ function initHome(reduceMotion) {
 // 프로젝트를 추가/수정하려면 아래 목록만 고치면 됩니다. [이름, 키비주얼 파일]
 // 키비주얼은 정사각형 이미지. 비워 두면("") 회색 IMAGE 칸으로 보임
 const KV_DIR = "";
+// 이미지 아래쪽 색: 제목 뒤 배경으로 쓰고, true 면 흰 글자
+const KV_TONE = {
+    "kv_01.webp": ["242 242 242", false],
+    "kv_02.webp": ["7 7 7", true],
+    "kv_03.webp": ["28 30 27", true],
+    "kv_04.webp": ["78 83 94", true],
+    "kv_05.webp": ["51 42 95", true],
+    "kv_06.webp": ["1 1 0", true],
+    "kv_07.webp": ["62 51 42", true],
+    "kv_08.webp": ["48 21 18", true],
+    "kv_09.webp": ["22 37 36", true],
+    "kv_10.webp": ["64 46 114", true],
+    "kv_11.webp": ["250 207 92", false],
+    "kv_12.webp": ["28 11 3", true],
+    "kv_13.webp": ["84 84 80", true],
+    "kv_14.webp": ["136 204 195", false],
+    "kv_15.webp": ["111 55 90", true],
+    "kv_16.webp": ["53 43 40", true],
+    "kv_17.webp": ["255 255 255", false],
+    "kv_18.webp": ["3 63 120", true],
+    "kv_19.webp": ["0 0 0", true],
+    "kv_20.webp": ["9 14 15", true],
+    "kv_21.webp": ["242 242 242", false],
+    "kv_22.webp": ["81 42 89", true],
+    "kv_23.webp": ["134 212 243", false],
+    "kv_24.webp": ["2 2 2", true],
+    "kv_25.webp": ["254 254 253", false],
+    "kv_26.webp": ["113 61 35", true],
+    "kv_27.webp": ["34 41 63", true],
+    "kv_28.webp": ["27 39 103", true],
+    "kv_29.webp": ["29 21 16", true],
+    "kv_30.webp": ["36 38 41", true],
+    "kv_31.webp": ["40 10 72", true],
+    "kv_32.webp": ["64 46 27", true],
+    "kv_33.webp": ["32 85 133", true],
+    "kv_34.webp": ["15 40 59", true],
+    "kv_35.webp": ["79 80 96", true],
+    "kv_36.webp": ["32 36 30", true],
+    "kv_hangzhou2.webp": ["246 232 203", false],
+    "kv_seoul.webp": ["20 24 39", true],
+    "kv_suddenattack.webp": ["41 33 25", true],
+};
 const PORTFOLIO = {
     "2025~2026": [
         ["VCT Pacific", "kv_01.webp"],
@@ -129,9 +171,9 @@ function initPortfolio() {
     });
     all.forEach((p, i) => {
         const card = document.createElement("a");
-        card.className = "pf-card";
+        card.className = "card pf-card";
         card.href = "#";
-        card.innerHTML = '<div class="card kv"><span class="ph">IMAGE</span></div><h2><b></b><br><span></span></h2>';
+        card.innerHTML = '<span class="ph">IMAGE</span><h2><b></b><br><span></span></h2>';
         card.querySelector("b").textContent = p.name;
         card.querySelector("h2 span").textContent = p.year;
         if (p.file) {
@@ -141,7 +183,10 @@ function initPortfolio() {
             img.width = img.height = 880;
             img.loading = i < 8 ? "eager" : "lazy";
             img.decoding = "async";
-            card.querySelector(".kv").replaceChildren(img);
+            card.querySelector(".ph").replaceWith(img);
+            const [rgb, dark] = KV_TONE[p.file] || ["17 17 17", true];
+            card.style.setProperty("--tone", rgb);
+            card.classList.toggle("on-dark", dark);
         }
         cols[i % 4].appendChild(card);
     });
@@ -246,8 +291,8 @@ function initPartners(reduceMotion) {
         line.className = "pt-row";
         const track = document.createElement("div");
         track.className = "pt-track";
-        // 한 묶음 너비(로고 칸 260px)만큼 움직이고 처음으로 돌아가므로, 화면보다 넓게 반복해서 채움
-        const setWidth = row.length * 260;
+        // 한 묶음 너비(로고 칸 300px)만큼 움직이고 처음으로 돌아가므로, 화면보다 넓게 반복해서 채움
+        const setWidth = row.length * 300;
         const copies = reduceMotion ? 1 : Math.ceil(Math.max(window.screen.width, window.innerWidth, 1920) / setWidth) + 1;
         for (let i = 0; i < copies; i++) track.appendChild(makeSet(row, i > 0));
         track.style.setProperty("--w", setWidth + "px");

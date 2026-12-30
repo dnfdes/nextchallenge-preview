@@ -232,12 +232,33 @@ button, input, textarea { font-family: inherit; }
 .pf-col:nth-child(2) { padding-top: 96px; }
 .pf-col:nth-child(3) { padding-top: 40px; }
 .pf-col:nth-child(4) { padding-top: 140px; }
-/* 키비주얼이 가려지지 않게 이름과 기간은 이미지 아래에 둠 */
-.kv { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; }
-.kv::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .07); pointer-events: none; }
-.kv img { width: 100%; height: 100%; object-fit: cover; }
-.pf-card { display: block; padding-bottom: 20px; text-decoration: none; }
-.pf-card h2 { margin: 16px 6px 0; color: #000; font-size: 17px; font-weight: 400; line-height: 1.4; }
+.pf-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 10 / 11;
+    text-decoration: none;
+}
+.pf-card img { position: absolute; top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.ft-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* 제목은 박스 안 왼쪽 아래. 뒤에는 그림 아래쪽 색(--tone)을 깔아 글자가 읽히게 함 */
+.pf-card, .ft-card { --tone: 240 240 240; background: rgb(var(--tone)); }
+.pf-card h2, .ft-card h3 {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 64px 22px 20px;
+    background: linear-gradient(to top, rgb(var(--tone)) 44px, rgb(var(--tone) / .95) calc(100% - 60px), rgb(var(--tone) / 0));
+    color: #000;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+.ft-card h3 { padding-left: 20px; padding-right: 20px; }
+.on-dark h2, .on-dark h3 { color: #fff; }
+.pf-card::after, .ft-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .07); pointer-events: none; }
 .pf-card b { font-weight: 700; white-space: pre-line; }
 .page-portfolio .site-footer { margin-top: 120px; }
 
@@ -300,20 +321,24 @@ button, input, textarea { font-family: inherit; }
 .do-card p { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.6; }
 .do-card h3 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
 
-.ft-card { display: block; text-decoration: none; }
-.ft-card .kv { aspect-ratio: 9 / 16; }
-.ft-card h3 { margin: 16px 6px 0; color: #000; font-size: 17px; font-weight: 400; line-height: 1.4; }
+.ft-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 9 / 16;
+    text-decoration: none;
+}
 .ft-card b { font-weight: 700; }
 
 
 .partners { padding: 160px 0 140px; overflow: hidden; }
 .partners .sh { margin-left: 36px; margin-right: 36px; }
-.pt-rows { display: flex; flex-direction: column; gap: 24px; }
+.pt-rows { display: flex; flex-direction: column; gap: 36px; }
 .pt-track { display: flex; width: max-content; animation: ptMove var(--t, 26s) linear infinite; }
 .pt-row:nth-child(even) .pt-track { animation-direction: reverse; }
 .pt-row:hover .pt-track { animation-play-state: paused; }
 .pt-set { display: flex; margin: 0; padding: 0; list-style: none; }
-.pt-set li { display: flex; align-items: center; justify-content: center; width: 260px; height: 112px; }
+.pt-set li { display: flex; align-items: center; justify-content: center; width: 300px; height: 112px; }
 .pt-set img { width: auto; height: auto; max-width: 190px; max-height: 96px; }
 @keyframes ptMove { to { transform: translateX(calc(var(--w) * -1)); } }
 
