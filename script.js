@@ -72,7 +72,7 @@ const PORTFOLIO = {
         ["TFT ASIAN CUP", "kv_11.webp"],
         ["SOOP VALORANT\nLEAGUES", "kv_12.webp"],
         ["LCK FAN FESTA", "kv_13.webp"],
-        ["서든어택 챔피언십", ""],
+        ["서든어택 챔피언십", "kv_suddenattack.webp"],
         ["CORSAIR × GUMAYUSI\nFAN MEETING IN SEOUL", "kv_seoul.webp"],
         ["CORSAIR × GUMAYUSI\nFAN MEETING IN HANGZHOU", "kv_hangzhou.webp"]
     ],
