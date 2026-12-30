@@ -9,7 +9,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initPortfolio();
     initContact();
     initPartners(reduceMotion);
-    initHeroVideo(reduceMotion);
     initMotion(reduceMotion);
 });
 
@@ -306,55 +305,6 @@ function initPartners(reduceMotion) {
 }
 
 
-// 5-1. About 상단 로고 영상: 한 번 재생하고 마지막 장면에서 멈춤
-const HERO_TEXT_AT = 3.5; // 초. 영상 배경이 밝아지는 시점에 메뉴와 글자를 보여줌
-let heroReady = true;
-const heroQueue = [];
-
-function onHeroReady(fn) {
-    if (heroReady) fn();
-    else heroQueue.push(fn);
-}
-
-function initHeroVideo(reduceMotion) {
-    const video = document.getElementById("hero-video");
-    if (!video) return;
-    const hero = video.closest(".about-hero");
-    if (reduceMotion) {
-        video.pause();
-        hero.classList.add("still");
-        return;
-    }
-
-    heroReady = false;
-    document.documentElement.classList.add("hero-playing");
-    const show = () => {
-        if (heroReady) return;
-        heroReady = true;
-        document.documentElement.classList.remove("hero-playing");
-        heroQueue.splice(0).forEach((fn) => fn());
-    };
-    const fail = () => { hero.classList.add("still"); show(); };
-
-    const watch = () => {
-        if (heroReady) return;
-        if (video.currentTime >= HERO_TEXT_AT || video.ended) show();
-        else requestAnimationFrame(watch);
-    };
-    watch();
-
-    video.addEventListener("error", fail);
-    const playing = video.play();
-    if (playing) playing.catch(fail);
-    // 느린 인터넷에서 영상이 3초 넘게 시작하지 못하면 마지막 장면으로 대신함
-    setTimeout(() => { if (video.currentTime === 0) { video.pause(); fail(); } }, 3000);
-    setTimeout(show, 8000); // 재생이 중간에 멈춰도 메뉴는 반드시 나타나게 함
-    // 먼저 스크롤하거나 키보드로 메뉴에 들어오면 바로 보여줌
-    window.addEventListener("scroll", () => { if (window.scrollY > 40) show(); }, { passive: true });
-    document.addEventListener("focusin", show, { once: true });
-}
-
-
 // 6. 기본 모션: 첫 화면 등장, 스크롤 등장, 숫자 카운트업
 function initMotion(reduceMotion) {
     if (reduceMotion) return;
@@ -362,7 +312,7 @@ function initMotion(reduceMotion) {
     // 첫 화면 텍스트 (Home은 인트로 로고가 사라진 뒤 시작)
     const firstDelay = document.getElementById("intro") ? 2.5 : 0.1;
     const loadTargets = document.querySelectorAll(
-        ".home-intro > *, .ct-hero h1, .ct-hero p, .pf-head"
+        ".home-intro > *, .about-hero .tag, .hero-stats, .ct-hero h1, .ct-hero p, .pf-head"
     );
     loadTargets.forEach((el, i) => {
         el.style.setProperty("--d", (firstDelay + i * 0.12).toFixed(2) + "s");
@@ -399,7 +349,7 @@ function initMotion(reduceMotion) {
         el.dataset.count = m[1];
         el.dataset.suffix = m[2];
         el.textContent = "0" + m[2];
-        onHeroReady(() => countUp(el));
+        io.observe(el);
     });
 }
 
