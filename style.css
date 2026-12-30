@@ -239,22 +239,37 @@ button, input, textarea { font-family: inherit; }
     aspect-ratio: 10 / 11;
     text-decoration: none;
 }
-.pf-card img { position: absolute; top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
-.ft-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* 제목은 박스 안 왼쪽 아래. 뒤에는 그림 아래쪽 색(--tone)을 깔아 글자가 읽히게 함 */
-.pf-card, .ft-card { --tone: 240 240 240; background: rgb(var(--tone)); }
+.pf-card img, .ft-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* 제목은 박스 안 왼쪽 아래. 뒤는 그림을 서서히 흐리고 그림 아래쪽 색(--tone)을 옅게만 얹음(--a 가 진하기) */
+.pf-card, .ft-card { clip-path: inset(0 round 24px); --tone: 240 240 240; --a: .55; background: rgb(var(--tone)); }
 .pf-card h2, .ft-card h3 {
     position: absolute;
+    z-index: 1;
     left: 0;
     right: 0;
     bottom: 0;
     margin: 0;
-    padding: 64px 22px 20px;
-    background: linear-gradient(to top, rgb(var(--tone)) 44px, rgb(var(--tone) / .95) calc(100% - 60px), rgb(var(--tone) / 0));
+    padding: 84px 22px 20px;
+    background: linear-gradient(to top,
+        rgb(var(--tone) / var(--a)) 0,
+        rgb(var(--tone) / calc(var(--a) * .92)) 30%,
+        rgb(var(--tone) / calc(var(--a) * .66)) 55%,
+        rgb(var(--tone) / calc(var(--a) * .26)) 78%,
+        rgb(var(--tone) / 0) 100%);
     color: #000;
     font-size: 17px;
     font-weight: 400;
     line-height: 1.4;
+}
+.pf-card h2::before, .ft-card h3::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    -webkit-mask-image: linear-gradient(to top, #000 45%, transparent);
+    mask-image: linear-gradient(to top, #000 45%, transparent);
 }
 .ft-card h3 { padding-left: 20px; padding-right: 20px; }
 .on-dark h2, .on-dark h3 { color: #fff; }
