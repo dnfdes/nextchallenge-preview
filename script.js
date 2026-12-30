@@ -56,7 +56,7 @@ function initHome(reduceMotion) {
 // 프로젝트를 추가/수정하려면 아래 목록만 고치면 됩니다
 const PORTFOLIO = {
     "2025~2026": [
-        "VCT Pacific", "PUBG Global Series 1~", "TEAMFIGHT TACTICS:\nPRO CIRCUIT", "포켓몬스터 코리안리그",
+        "VCT Pacific", "PUBG Global Series", "TEAMFIGHT TACTICS:\nPRO CIRCUIT", "포켓몬스터 코리안리그",
         "PUBG WEEKLY SERIES", "PUBG PLAYERS MASTERS\nINVITATIONAL", "VALORANT Kick-off\n부산 팝업", "VCT Pacific",
         "LoL 멸망전", "YOUTH e-Sports Festival", "TFT ASIAN CUP", "SOOP VALORANT\nLEAGUES", "LCK FAN FESTA",
         "서든어택 챔피언십", "CORSAIR × GUMAYUSI\nFAN MEETING IN SEOUL", "CORSAIR × GUMAYUSI\nFAN MEETING IN HANGZHOU"
@@ -157,7 +157,7 @@ function initMotion(reduceMotion) {
     // 첫 화면 텍스트 (Home은 인트로 로고가 사라진 뒤 시작)
     const firstDelay = document.getElementById("intro") ? 2.5 : 0.1;
     const loadTargets = document.querySelectorAll(
-        ".home-intro > *, .about-hero .tag, .about-hero h1, .about-hero .body, .ct-hero h1, .ct-hero p, .pf-head"
+        ".home-intro > *, .about-hero .tag, .about-hero h1, .hero-stats, .ct-hero h1, .ct-hero p, .pf-head"
     );
     loadTargets.forEach((el, i) => {
         el.style.setProperty("--d", (firstDelay + i * 0.12).toFixed(2) + "s");
@@ -181,14 +181,14 @@ function initMotion(reduceMotion) {
     };
 
     document.querySelectorAll(".sh").forEach((el) => io.observe(el));
-    document.querySelectorAll(".side-note, .partners .card, .ct-form, .gr-lead")
+    document.querySelectorAll(".partners .card, .ct-form")
         .forEach((el) => window.observeReveal(el));
-    document.querySelectorAll(".grid5, .gr-nums, .pf-col").forEach((grid) => {
+    document.querySelectorAll(".grid5, .pf-col").forEach((grid) => {
         [...grid.children].forEach((el, i) => window.observeReveal(el, i));
     });
 
-    // Growth 숫자: 0부터 올라가기
-    document.querySelectorAll(".gr-item strong").forEach((el) => {
+    // About 상단 수치: 0부터 올라가기
+    document.querySelectorAll(".hero-stats strong").forEach((el) => {
         const m = el.textContent.match(/^(\d+)(.*)$/);
         if (!m) return;
         el.dataset.count = m[1];
