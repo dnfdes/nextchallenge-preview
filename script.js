@@ -59,7 +59,7 @@ function initHome(reduceMotion) {
 const KV_DIR = "";
 // 이미지 아래쪽 색: 제목 뒤 배경으로 쓰고, true 면 흰 글자
 const KV_TONE = {
-    "kv_01.webp": ["242 242 242", false],
+    "kv_01_t.webp": ["233 236 241", false],
     "kv_02.webp": ["7 7 7", true],
     "kv_03.webp": ["28 30 27", true],
     "kv_04.webp": ["78 83 94", true],
@@ -75,15 +75,15 @@ const KV_TONE = {
     "kv_14.webp": ["136 204 195", false],
     "kv_15.webp": ["111 55 90", true],
     "kv_16.webp": ["53 43 40", true],
-    "kv_17.webp": ["255 255 255", false],
+    "kv_17_t.webp": ["233 236 241", false],
     "kv_18.webp": ["3 63 120", true],
     "kv_19.webp": ["0 0 0", true],
     "kv_20.webp": ["9 14 15", true],
-    "kv_21.webp": ["242 242 242", false],
+    "kv_21_t.webp": ["233 236 241", false],
     "kv_22.webp": ["81 42 89", true],
     "kv_23.webp": ["134 212 243", false],
     "kv_24.webp": ["2 2 2", true],
-    "kv_25.webp": ["254 254 253", false],
+    "kv_25_t.webp": ["233 236 241", false],
     "kv_26.webp": ["113 61 35", true],
     "kv_27.webp": ["34 41 63", true],
     "kv_28.webp": ["27 39 103", true],
@@ -101,7 +101,7 @@ const KV_TONE = {
 };
 const PORTFOLIO = {
     "2025~2026": [
-        ["VCT Pacific", "kv_01.webp"],
+        ["VCT Pacific", "kv_01_t.webp"],
         ["PUBG Global Series", "kv_02.webp"],
         ["TEAMFIGHT TACTICS:\nPRO CIRCUIT", "kv_03.webp"],
         ["포켓몬스터 코리안리그", "kv_04.webp"],
@@ -122,17 +122,17 @@ const PORTFOLIO = {
         ["PUBG LVUP SERIES: CUP", "kv_14.webp"],
         ["배틀그라운드 모바일 FAN FESTA\nTHE ORIGINAL", "kv_15.webp"],
         ["PUBG Mobile Pro Series", "kv_16.webp"],
-        ["아프리카tv 카트라이더:\n드리프트 슈퍼매치", "kv_17.webp"],
+        ["아프리카tv 카트라이더:\n드리프트 슈퍼매치", "kv_17_t.webp"],
         ["AfreecaTV VALORANT LEAGUE", "kv_18.webp"],
         ["WCG 2023 BUSAN", "kv_19.webp"],
         ["스타크래프트 멸망전\n대학대전", "kv_20.webp"],
-        ["PUBG NATIONS CUP", "kv_21.webp"],
+        ["PUBG NATIONS CUP", "kv_21_t.webp"],
         ["AFREECATV TFT SERIES", "kv_22.webp"],
         ["COOKIERUN BRAVERSE\nTRADING CARD GAME", "kv_23.webp"]
     ],
     "2021~2022": [
         ["VALORANT Masters\nReykjavik", "kv_24.webp"],
-        ["하나원큐 집롤대회", "kv_25.webp"],
+        ["하나원큐 집롤대회", "kv_25_t.webp"],
         ["대통령배 아마추어\ne-스포츠 대회 (KeG)", "kv_26.webp"],
         ["PUBG Mobile Pro Series", "kv_27.webp"],
         ["TFT LEGENDS CUP", "kv_28.webp"],
