@@ -343,8 +343,10 @@ button, input, textarea { font-family: inherit; }
 
 /* ---------- Contact ---------- */
 .ct-hero { padding: 120px 36px 180px; }
-.ct-hero h1 { margin: 0; font-size: 128px; font-weight: 600; line-height: 0.98; letter-spacing: -0.045em; }
-.ct-hero p { margin: 36px 0 0; font-size: 24px; line-height: 1.6; color: #333; }
+.ct-hero h1 { margin: 0; font-size: 128px; font-weight: 700; line-height: 0.98; letter-spacing: -0.035em; text-indent: -7px; }
+/* 둘째 줄은 로고 심볼 아래 회사명의 글자 모양(로고 벡터 파일)을 그대로 씀 */
+.ct-hero .wm { display: block; width: 1056px; height: auto; margin-top: 30px; fill: currentColor; }
+.ct-hero p { margin: 44px 0 0; font-size: 24px; line-height: 1.6; color: #333; }
 
 .ct-form-wrap { padding: 0 36px 200px; }
 .ct-form-wrap .sh { margin-bottom: 96px; }
