@@ -73,8 +73,8 @@ const PORTFOLIO = {
         ["SOOP VALORANT\nLEAGUES", "kv_12.webp"],
         ["LCK FAN FESTA", "kv_13.webp"],
         ["서든어택 챔피언십", ""],
-        ["CORSAIR × GUMAYUSI\nFAN MEETING IN SEOUL", ""],
-        ["CORSAIR × GUMAYUSI\nFAN MEETING IN HANGZHOU", ""]
+        ["CORSAIR × GUMAYUSI\nFAN MEETING IN SEOUL", "kv_seoul.webp"],
+        ["CORSAIR × GUMAYUSI\nFAN MEETING IN HANGZHOU", "kv_hangzhou.webp"]
     ],
     "2023~2024": [
         ["PUBG LVUP SERIES: CUP", "kv_14.webp"],
@@ -195,28 +195,28 @@ function initContact() {
 const PARTNER_DIR = "";
 const PARTNERS = [
     [
-        ["partner_bigpicture.webp", "BIGPICTURE", 240, 38],
-        ["partner_nexon.webp", "NEXON", 223, 68],
-        ["partner_wdg.webp", "WDG", 241, 80],
-        ["partner_devsisters.webp", "DEVSISTERS", 241, 32],
+        ["partner_corsair.webp", "CORSAIR", 186, 39],
+        ["partner_bigpicture.webp", "BIGPICTURE", 186, 28],
+        ["partner_nexon.webp", "NEXON", 173, 53],
+        ["partner_wdg.webp", "WDG", 166, 55],
     ],
     [
-        ["partner_parable.webp", "PARABLE Ent.", 241, 147],
-        ["partner_smilegate.webp", "Smilegate", 241, 47],
-        ["partner_soop.webp", "SOOP", 241, 71],
-        ["partner_riotgames.webp", "RIOT GAMES", 241, 69],
+        ["partner_devsisters.webp", "DEVSISTERS", 186, 24],
+        ["partner_parable.webp", "PARABLE Ent.", 122, 74],
+        ["partner_smilegate.webp", "Smilegate", 186, 37],
+        ["partner_soop.webp", "SOOP", 178, 52],
     ],
     [
-        ["partner_nicegametv.webp", "NICE GAME TV", 236, 38],
-        ["partner_tara.webp", "Tara", 195, 65],
-        ["partner_innocean.webp", "INNOCEAN", 241, 35],
-        ["partner_happeningon.webp", "HAPPENING ON", 226, 32],
+        ["partner_riotgames.webp", "RIOT GAMES", 179, 51],
+        ["partner_nicegametv.webp", "NICE GAME TV", 186, 30],
+        ["partner_tara.webp", "Tara", 166, 55],
+        ["partner_innocean.webp", "INNOCEAN", 186, 27],
     ],
     [
-        ["partner_onfriends.webp", "온프렌즈", 239, 92],
-        ["partner_sandbox.webp", "SANDBOX", 239, 139],
-        ["partner_gamecoach.webp", "GAME COACH", 242, 91],
-        ["partner_krafton.webp", "KRAFTON", 240, 40],
+        ["partner_happeningon.webp", "HAPPENING ON", 186, 27],
+        ["partner_onfriends.webp", "온프렌즈", 157, 59],
+        ["partner_gamecoach.webp", "GAME COACH", 157, 58],
+        ["partner_krafton.webp", "KRAFTON", 186, 31],
     ],
 ];
 

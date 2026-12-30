@@ -314,7 +314,7 @@ button, input, textarea { font-family: inherit; }
 .pt-row:hover .pt-track { animation-play-state: paused; }
 .pt-set { display: flex; margin: 0; padding: 0; list-style: none; }
 .pt-set li { display: flex; align-items: center; justify-content: center; width: 260px; height: 112px; }
-.pt-set img { width: auto; height: auto; max-width: 180px; max-height: 96px; }
+.pt-set img { width: auto; height: auto; max-width: 190px; max-height: 96px; }
 @keyframes ptMove { to { transform: translateX(calc(var(--w) * -1)); } }
 
 /* ---------- Contact ---------- */
