@@ -307,7 +307,7 @@ function initPartners(reduceMotion) {
 
 
 // 5-1. About 상단 로고 영상: 한 번 재생하고 마지막 장면에서 멈춤
-const HERO_TEXT_AT = 3.4; // 초. 영상 배경이 밝아지는 시점에 메뉴와 글자를 보여줌
+const HERO_TEXT_AT = 3.5; // 초. 영상 배경이 밝아지는 시점에 메뉴와 글자를 보여줌
 let heroReady = true;
 const heroQueue = [];
 
