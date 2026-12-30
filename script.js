@@ -62,7 +62,7 @@ const KV_TONE = {
     "pf_01.webp": ["233 236 241", false],
     "pf_02.webp": ["7 7 7", true],
     "pf_03.webp": ["28 30 27", true],
-    "pf_04.webp": ["78 83 94", true, ".85"],
+    "pf_04.webp": ["24 40 84", true],
     "pf_05.webp": ["51 42 95", true],
     "pf_06.webp": ["1 1 0", true],
     "pf_07.webp": ["62 51 42", true],
@@ -71,10 +71,10 @@ const KV_TONE = {
     "pf_10.webp": ["64 46 114", true],
     "pf_11.webp": ["250 207 92", false],
     "pf_12.webp": ["28 11 3", true],
-    "pf_13.webp": ["84 84 80", true],
+    "pf_13.webp": ["30 46 38", true],
     "pf_14.webp": ["136 204 195", false],
-    "pf_15.webp": ["111 55 90", true, ".7"],
-    "pf_16.webp": ["53 43 40", true],
+    "pf_15.webp": ["111 55 90", true],
+    "pf_16.webp": ["40 28 26", true],
     "pf_17.webp": ["233 236 241", false],
     "pf_18.webp": ["3 63 120", true],
     "pf_19.webp": ["0 0 0", true],
@@ -93,7 +93,7 @@ const KV_TONE = {
     "pf_32.webp": ["64 46 27", true],
     "pf_33.webp": ["32 85 133", true],
     "pf_34.webp": ["15 40 59", true],
-    "pf_35.webp": ["79 80 96", true],
+    "pf_35.webp": ["58 26 44", true],
     "pf_36.webp": ["32 36 30", true],
     "pf_hangzhou2.webp": ["246 232 203", false],
     "pf_seoul.webp": ["20 24 39", true],
@@ -242,28 +242,26 @@ function initContact() {
 const PARTNER_DIR = "";
 const PARTNERS = [
     [
-        ["partner_corsair.webp", "CORSAIR", 186, 39],
-        ["partner_bigpicture.webp", "BIGPICTURE", 186, 28],
-        ["partner_nexon.webp", "NEXON", 173, 53],
-        ["partner_wdg.webp", "WDG", 166, 55],
+        ["partners_corsair.webp", "CORSAIR", 580, 121],
+        ["partners_bigpicture.webp", "BIGPICTURE", 580, 88],
+        ["partners_nexon.webp", "NEXON", 540, 164],
+        ["partners_wdg.webp", "WDG", 520, 171],
+        ["partners_devsisters.webp", "DEVSISTERS", 580, 75],
     ],
     [
-        ["partner_devsisters.webp", "DEVSISTERS", 186, 24],
-        ["partner_parable.webp", "PARABLE Ent.", 122, 74],
-        ["partner_smilegate.webp", "Smilegate", 186, 37],
-        ["partner_soop.webp", "SOOP", 178, 52],
+        ["partners_parable.webp", "PARABLE Ent.", 380, 231],
+        ["partners_smilegate.webp", "Smilegate", 580, 114],
+        ["partners_soop.webp", "SOOP", 555, 162],
+        ["partners_riotgames.webp", "RIOT GAMES", 560, 159],
+        ["partners_nicegametv.webp", "NICE GAME TV", 580, 93],
+        ["partners_tara.webp", "Tara", 520, 172],
     ],
     [
-        ["partner_riotgames.webp", "RIOT GAMES", 179, 51],
-        ["partner_nicegametv.webp", "NICE GAME TV", 186, 30],
-        ["partner_tara.webp", "Tara", 166, 55],
-        ["partner_innocean.webp", "INNOCEAN", 186, 27],
-    ],
-    [
-        ["partner_happeningon.webp", "HAPPENING ON", 186, 27],
-        ["partner_onfriends.webp", "온프렌즈", 157, 59],
-        ["partner_gamecoach.webp", "GAME COACH", 157, 58],
-        ["partner_krafton.webp", "KRAFTON", 186, 31],
+        ["partners_innocean.webp", "INNOCEAN", 580, 83],
+        ["partners_happeningon.webp", "HAPPENING ON", 580, 83],
+        ["partners_onfriends.webp", "온프렌즈", 490, 183],
+        ["partners_gamecoach.webp", "GAME COACH", 490, 181],
+        ["partners_krafton.webp", "KRAFTON", 580, 97],
     ],
 ];
 
@@ -293,12 +291,9 @@ function initPartners(reduceMotion) {
         line.className = "pt-row";
         const track = document.createElement("div");
         track.className = "pt-track";
-        // 한 묶음 너비(로고 칸 300px)만큼 움직이고 처음으로 돌아가므로, 화면보다 넓게 반복해서 채움
-        const setWidth = row.length * 300;
-        const copies = reduceMotion ? 1 : Math.ceil(Math.max(window.screen.width, window.innerWidth, 1920) / setWidth) + 1;
-        for (let i = 0; i < copies; i++) track.appendChild(makeSet(row, i > 0));
-        track.style.setProperty("--w", setWidth + "px");
-        track.style.setProperty("--t", setWidth / 40 + "s"); // 1초에 40px
+        // 한 묶음이 화면보다 넓어서(style.css --cell) 같은 로고가 동시에 두 번 보이지 않음. 이어 붙일 묶음 하나만 더 둠
+        for (let i = 0; i < (reduceMotion ? 1 : 2); i++) track.appendChild(makeSet(row, i > 0));
+        track.style.setProperty("--n", row.length);
         line.appendChild(track);
         box.appendChild(line);
     });
