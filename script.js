@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initHome(reduceMotion);
     initPortfolio();
     initContact();
-    initPartners(reduceMotion);
+    initPartners();
     initMotion(reduceMotion);
 });
 
@@ -237,65 +237,40 @@ function initContact() {
 }
 
 
-// 5. About: 파트너스 로고 (4줄이 옆으로 끊김 없이 흐름)
+// 5. About: 파트너스 로고 (4줄 4칸 고정 배열)
 // 로고를 추가/교체하려면 아래 목록만 고치면 됩니다. [파일, 이름, 가로, 세로]
 const PARTNER_DIR = "";
 const PARTNERS = [
-    [
-        ["partners_corsair.webp", "CORSAIR", 580, 121],
-        ["partners_bigpicture.webp", "BIGPICTURE", 580, 88],
-        ["partners_nexon.webp", "NEXON", 540, 164],
-        ["partners_wdg.webp", "WDG", 520, 171],
-        ["partners_devsisters.webp", "DEVSISTERS", 580, 75],
-    ],
-    [
-        ["partners_parable.webp", "PARABLE Ent.", 380, 231],
-        ["partners_smilegate.webp", "Smilegate", 580, 114],
-        ["partners_soop.webp", "SOOP", 555, 162],
-        ["partners_riotgames.webp", "RIOT GAMES", 560, 159],
-        ["partners_nicegametv.webp", "NICE GAME TV", 580, 93],
-        ["partners_tara.webp", "Tara", 520, 172],
-    ],
-    [
-        ["partners_innocean.webp", "INNOCEAN", 580, 83],
-        ["partners_happeningon.webp", "HAPPENING ON", 580, 83],
-        ["partners_onfriends.webp", "온프렌즈", 490, 183],
-        ["partners_gamecoach.webp", "GAME COACH", 490, 181],
-        ["partners_krafton.webp", "KRAFTON", 580, 97],
-    ],
+    ["partners_corsair.webp", "CORSAIR", 580, 121],
+    ["partners_bigpicture.webp", "BIGPICTURE", 580, 88],
+    ["partners_nexon.webp", "NEXON", 540, 164],
+    ["partners_wdg.webp", "WDG", 520, 171],
+    ["partners_devsisters.webp", "DEVSISTERS", 580, 75],
+    ["partners_parable.webp", "PARABLE Ent.", 380, 231],
+    ["partners_smilegate.webp", "Smilegate", 580, 114],
+    ["partners_soop.webp", "SOOP", 555, 162],
+    ["partners_riotgames.webp", "RIOT GAMES", 560, 159],
+    ["partners_nicegametv.webp", "NICE GAME TV", 580, 93],
+    ["partners_tara.webp", "Tara", 520, 172],
+    ["partners_innocean.webp", "INNOCEAN", 580, 83],
+    ["partners_happeningon.webp", "HAPPENING ON", 580, 83],
+    ["partners_onfriends.webp", "온프렌즈", 490, 183],
+    ["partners_gamecoach.webp", "GAME COACH", 490, 181],
+    ["partners_krafton.webp", "KRAFTON", 580, 97],
 ];
 
-function initPartners(reduceMotion) {
+function initPartners() {
     const box = document.getElementById("partners-rows");
     if (!box) return;
-
-    const makeSet = (row, hidden) => {
-        const set = document.createElement("ul");
-        set.className = "pt-set";
-        if (hidden) set.setAttribute("aria-hidden", "true");
-        row.forEach(([file, name, w, h]) => {
-            const li = document.createElement("li");
-            const img = document.createElement("img");
-            img.src = PARTNER_DIR + file;
-            img.alt = hidden ? "" : name;
-            img.width = w;
-            img.height = h;
-            li.appendChild(img);
-            set.appendChild(li);
-        });
-        return set;
-    };
-
-    PARTNERS.forEach((row) => {
-        const line = document.createElement("div");
-        line.className = "pt-row";
-        const track = document.createElement("div");
-        track.className = "pt-track";
-        // 한 묶음이 화면보다 넓어서(style.css --cell) 같은 로고가 동시에 두 번 보이지 않음. 이어 붙일 묶음 하나만 더 둠
-        for (let i = 0; i < (reduceMotion ? 1 : 2); i++) track.appendChild(makeSet(row, i > 0));
-        track.style.setProperty("--n", row.length);
-        line.appendChild(track);
-        box.appendChild(line);
+    PARTNERS.forEach(([file, name, w, h]) => {
+        const li = document.createElement("li");
+        const img = document.createElement("img");
+        img.src = PARTNER_DIR + file;
+        img.alt = name;
+        img.width = w;
+        img.height = h;
+        li.appendChild(img);
+        box.appendChild(li);
     });
 }
 
@@ -331,7 +306,7 @@ function initMotion(reduceMotion) {
     };
 
     document.querySelectorAll(".sh").forEach((el) => io.observe(el));
-    document.querySelectorAll(".pt-rows, .ct-form")
+    document.querySelectorAll(".pt-grid, .ct-form")
         .forEach((el) => window.observeReveal(el));
     document.querySelectorAll(".grid5, .pf-col").forEach((grid) => {
         [...grid.children].forEach((el, i) => window.observeReveal(el, i));

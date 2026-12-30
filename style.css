@@ -332,14 +332,10 @@ button, input, textarea { font-family: inherit; }
 
 .partners { padding: 160px 0 140px; overflow: hidden; }
 .partners .sh { margin-left: 36px; margin-right: 36px; }
-/* 칸 너비를 화면 너비에 비례시켜 로고 5개 묶음이 항상 화면보다 넓게 함 */
-.pt-rows { --cell: max(270px, 100vw / 4.4); display: flex; flex-direction: column; gap: calc(var(--cell) * .1); }
-.pt-track { display: flex; width: max-content; animation: ptMove calc(var(--n) * 7.5s) linear infinite; }
-.pt-row:nth-child(even) .pt-track { animation-direction: reverse; }
-.pt-set { display: flex; margin: 0; padding: 0; list-style: none; }
-.pt-set li { display: flex; align-items: center; justify-content: center; width: var(--cell); height: calc(var(--cell) * .36); }
-.pt-set img { width: auto; height: auto; max-width: 58%; max-height: 88%; }
-@keyframes ptMove { to { transform: translateX(calc(var(--n) * var(--cell) * -1)); } }
+/* 로고 16개를 4줄 4칸으로 고정 배열 */
+.pt-grid { display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 40px; margin: 0; padding: 0 36px; list-style: none; }
+.pt-grid li { display: flex; align-items: center; justify-content: center; height: clamp(112px, 8.4vw, 170px); }
+.pt-grid img { width: auto; height: auto; max-width: 56%; max-height: 70%; }
 
 /* ---------- Contact ---------- */
 .ct-hero { padding: 120px 36px 180px; }
