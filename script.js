@@ -23,7 +23,7 @@ function initHeader() {
 }
 
 
-// 2. Home: 인트로 로고 화면 + 왼쪽 영상 영역 색 교차
+// 2. Home: 인트로 로고 화면 + 왼쪽 반복 영상
 function initHome(reduceMotion) {
     const intro = document.getElementById("intro");
     if (intro) {
@@ -38,18 +38,17 @@ function initHome(reduceMotion) {
         if (reduceMotion) intro.remove();
     }
 
-    const slide = document.getElementById("home-slide");
-    if (!slide || reduceMotion) return;
+    const video = document.getElementById("home-loop");
+    if (!video || reduceMotion) return; // 움직임 줄이기 설정이면 첫 장면만 보여줌
 
-    // 실제 영상이 들어오면 이 부분을 영상 재생으로 바꾸면 됩니다
-    let i = 0;
-    setInterval(() => {
-        i += 1;
-        slide.classList.toggle("alt", i % 2 === 1);
-        slide.classList.remove("swap");
-        void slide.offsetWidth; // 애니메이션 다시 시작
-        slide.classList.add("swap");
-    }, 2500);
+    // 로고 화면이 걷히기 시작할 때 영상을 처음부터 재생 (재생이 막히면 첫 장면이 그대로 보임)
+    const play = () => { const p = video.play(); if (p) p.catch(() => {}); };
+    if (intro) {
+        intro.addEventListener("animationstart", (e) => {
+            if (e.animationName === "introOut") play();
+        });
+        setTimeout(play, 3000);
+    } else play();
 }
 
 
