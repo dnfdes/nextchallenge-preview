@@ -279,7 +279,8 @@ function initMotion(reduceMotion) {
     if (reduceMotion) return;
 
     // 첫 화면 텍스트 (Home은 인트로 로고가 사라진 뒤 시작)
-    const firstDelay = document.getElementById("intro") ? 2.5 : 0.1;
+    const hero = document.getElementById("about-hero");
+    const firstDelay = document.getElementById("intro") ? 2.5 : hero ? 2.2 : 0.1; // About은 로고가 왼쪽으로 비켜난 뒤
     const loadTargets = document.querySelectorAll(
         ".home-intro > *, .about-hero .tag, .hero-stats, .ct-hero h1, .ct-hero p, .pf-head"
     );
@@ -318,8 +319,11 @@ function initMotion(reduceMotion) {
         el.dataset.count = m[1];
         el.dataset.suffix = m[2];
         el.textContent = "0" + m[2];
-        io.observe(el);
+        setTimeout(() => io.observe(el), hero ? 2300 : 0);
     });
+
+    // About 상단 배경: 화면에서 벗어나면 멈춤
+    if (hero) new IntersectionObserver(([e]) => hero.classList.toggle("is-away", !e.isIntersecting)).observe(hero);
 }
 
 function countUp(el) {
